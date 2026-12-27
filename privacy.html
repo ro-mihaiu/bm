@@ -23,6 +23,8 @@ body{margin:0 auto;padding:36px 6% 80px;max-width:720px;color:#eee3f4;background
 <h2>Ratings, favorites and reports</h2>
 <p>Cloudflare D1 stores a listing creator’s key hash, a revision ID to prevent conflicting edits, and the public listing details above. A contributor may list someone else’s warp. Ratings and favorite flags are associated with a key hash, realm and warp. Favorites are shown to requests using that key. The public website returns average ratings without individual votes or key hashes.</p>
 <p>When you report a listing, we store the item, warp, realm, key hash, selected verdict and time. A new report from the same key replaces the previous one for that item and warp. Contributor totals group reports across that key’s listings in one realm. These counts cannot prove visits or intent.</p>
+<h2>Mod update checks</h2>
+<p>Starting with v0.3.6, the mod checks GitHub’s public release list when it detects a BlossomCraft realm or you request the version. It caches the check for six hours during the session. GitHub receives the request, including your IP address and a BlossomMarket user agent. The mod compares versions on your device. It sends no player name, UUID, realm or profile key to GitHub for this check. Updates are installed manually.</p>
 <h2>On your device</h2>
 <p>The mod stores the random key in a file named after your Minecraft UUID under <code>config/blossommarket</code>. Removing the file can cost you edit access and does not erase server records. Older builds may have saved local catalogs there. The shared version does not upload those files automatically. Web visitors do not need a mod key.</p>
 <h2>Hosting and retention</h2>
