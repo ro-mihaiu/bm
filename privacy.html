@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy &amp; terms · BlossomMarket</title><link rel="icon" href="icon.png">
+<style>
+body{margin:0 auto;padding:36px 6% 80px;max-width:720px;color:#eee3f4;background:#190f23;font:17px/1.65 system-ui}a,h1{color:#ffa3cb}h1,h2{line-height:1.2}h2{font-size:21px;color:#ffe2ac;margin-top:2em}nav{display:flex;align-items:center;gap:14px}img{border-radius:8px}small{color:#c6afce}
+</style></head><body>
+<nav><img src="icon.png" alt="" width="44" height="44"><a href="./">Back to BlossomMarket</a></nav>
+<h1>Privacy &amp; terms of use</h1>
+<small>Updated 27 December 2026 · Applies to the directory and client mod</small>
+<h2>What people can see</h2>
+<p>Warp names, realms, listed owner names and resolved Java UUIDs, item listings, trade directions, reported stock and average ratings are public. The mod also shows feedback totals for items and contributors. Anyone can copy public data. Only submit public in-game information.</p>
+<h2>How owner lookup works</h2>
+<p>When a warp is added, our Cloudflare Worker sends the supplied Java username to the Minecraft Services profile lookup at <code>api.minecraftservices.com</code>. We store the returned UUID with the listing so you can find the same account across listings even after a rename. The displayed name stays as submitted. A match identifies the account using that name at registration time. It does not prove who owns a warp.</p>
+<p>Unsupported names and failed lookups may have no UUID. We skip names starting with BR_ to avoid confusing Bedrock users with Java accounts. Selecting a NameMC profile link opens that UUID on <a href="https://namemc.com/" rel="noreferrer">NameMC</a>. We don't use NameMC to resolve names or collect profile histories.</p>
+<h2>What the mod sends</h2>
+<p>The mod checks scoreboard, tab and server messages locally to identify the realm. It sends the realm, requested actions, item searches and a random profile key to the Worker. Your own Minecraft UUID selects a local key file. The mod doesn't send your chat history. Keep your key private. The service stores a hash of the key to manage edits, favorites, ratings and feedback. The key that creates a listing controls it, even when the listed owner is someone else.</p>
+<h2>Hosting and retention</h2>
+<p>GitHub Pages hosts the website. Cloudflare Workers and D1 serve and store the catalog. These providers may process network information such as IP addresses. Website searches run in your browser after loading a realm. We don't add advertising trackers. External links including Discord and NameMC have their own policies.</p>
+<p>Listings and associated records remain until removed. Deleting a warp clears its associated UUID, favorites, ratings and feedback from the active database. Feedback totals cover 30 days, but older records can remain stored. Cached website results may persist for a minute.</p>
+<h2>Using BlossomMarket</h2>
+<p>Keep listings accurate. Don't impersonate owners, spam listings, manipulate ratings, harass players or use profile data to track people outside the game. Check stock and prices at the warp before trading. Players report listings and feedback, and mistakes can happen. BlossomMarket is a community project.</p>
+<h2>Corrections and removal</h2>
+<p>Contact us through <a href="https://discord.gg/UCUpA4nwkv" rel="noreferrer">BlossomMarket support</a> for privacy questions, a correction or removal. Include the realm and warp name. Never send your profile key or password.</p>
+</body></html>
