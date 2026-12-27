@@ -95,7 +95,7 @@ footer{gap:10px}
 <button style="--tone:#ffda8b" aria-pressed="false">Tulip</button>
 </div>
 <div class="filters">
-<input id="search" type="search" aria-label="Search items, warps or owners" placeholder="Search items, warps or owners">
+<input id="search" type="search" aria-label="Search items, warps, owners or UUIDs" placeholder="Search items, warps, owners or UUIDs">
 <select id="action" aria-label="Trade direction"><option value="">All trades</option><option value="buy">Shop buys</option><option value="sell">Shop sells</option></select>
 <select id="stock" aria-label="Stock"><option value="">All stock</option><option value="in">In stock</option><option value="out">Out of stock</option></select>
 </div>
@@ -103,7 +103,7 @@ footer{gap:10px}
 <div id="list"></div>
 <noscript>Enable JavaScript to load the warp directory.</noscript>
 </main>
-<footer><span>Player-reported listings · Check stock in game</span><a href="https://github.com/ro-mihaiu/bm">GitHub ↗</a><span>Fabric · Minecraft Java 26.1.2</span></footer>
+<footer><a href="privacy.html">Privacy &amp; terms</a><span>Player-reported listings · Check stock in game</span><a href="https://github.com/ro-mihaiu/bm">GitHub ↗</a><span>Fabric · Minecraft Java 26.1.2</span></footer>
 <script>
 const $=id=>document.getElementById(id);
 const search=$('search'), action=$('action'), stock=$('stock'), list=$('list');
@@ -133,6 +133,13 @@ function row(w,items,expand){
  name.append(node('strong',w.name),node('small','by '+w.owner));
  summary.append(name,node('span',items.length+(items.length===1?' item':' items')),node('span',w.score==null?'Unrated':'★ '+w.score.toFixed(1),'rating'));
  const body=node('div',null,'content');
+ if(/^[0-9a-f]{32}$/.test(w.ownerUuid)){
+  const profile=node('a','View '+w.owner+' on NameMC ↗');
+  profile.href='https://namemc.com/profile/'+w.ownerUuid.replace(/^(.{8})(.{4})(.{4})(.{4})(.+)$/,'$1-$2-$3-$4-$5');
+  profile.rel='noreferrer noopener';
+  profile.target='_blank';
+  body.append(profile);
+ }else body.append(node('small','Owner profile unavailable'));
  if(!items.length)body.append(node('p','No items listed yet.'));
  for(const [id,o] of items){
   const line=node('div',null,'row item');
@@ -159,7 +166,7 @@ function render(){
  const q=normalize(search.value.trim());
  const results=[];
  for(const w of catalog){
-  const direct=[w.name,w.owner].some(value=>normalize(value).includes(q));
+  const direct=(w.ownerUuid && w.ownerUuid===search.value.trim().toLowerCase().replaceAll("-","")) || [w.name,w.owner].some(value=>normalize(value).includes(q));
   const items=Object.entries(w.items).filter(([id,o])=>
     (direct||normalize(id).includes(q))&&(!action.value||o[action.value])&&
     (!stock.value||(o.sell&&o.stock===(stock.value==='in'))));
