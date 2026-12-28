@@ -112,7 +112,7 @@ body.single .filters,body.single .realms,body.single .intro,body.single #stats{d
 </div>
 <div class="filters">
 <input id="search" type="search" aria-label="Search items, warps, owners or UUIDs" placeholder="Search items, warps, descriptions or owners">
-<select id="category" aria-label="Warp category"><option value="">All categories</option><option value="shop">Shops</option><option value="rental">Rentals</option><option value="farm">Farms</option><option value="event">Events</option><option value="maze">Mazes</option><option value="build">Builds</option><option value="other">Other</option></select>
+<select id="category" aria-label="Warp category"><option value="">All categories</option><option value="shop">Shops</option><option value="town">Towns</option><option value="map_art">Map art</option><option value="rental">Rentals</option><option value="farm">Farms</option><option value="event">Events</option><option value="maze">Mazes</option><option value="build">Builds</option><option value="other">Other</option></select>
 <select id="order" aria-label="Sort warps"><option value="name">Name A–Z</option><option value="created">Recently added</option><option value="updated">Last updated</option><option value="score">Top rated</option></select>
 <select id="action" aria-label="Trade direction"><option value="">All trades</option><option value="buy">Shop buys</option><option value="sell">Shop sells</option></select>
 <select id="stock" aria-label="Stock"><option value="">All stock</option><option value="in">In stock</option><option value="out">Out of stock</option></select>
@@ -174,7 +174,7 @@ function row(w,items,expand){
   head.src='https://mc-heads.net/avatar/'+w.ownerUuid+'/32';
   name.append(head);
  }
- name.append(node('strong',w.name),node('small','by '+w.owner+(w.verified?' ✓ Verified owner':'')+' · '+(w.category||'other')),node('small',age(w.updated)));
+ name.append(node('strong',w.name),node('small','by '+w.owner+(w.verified?' ✓ Verified owner':'')+' · '+(w.category||'other').replaceAll('_',' ')),node('small',age(w.updated)));
  summary.append(name,node('span',items.length+(items.length===1?' item':' items')),node('span',w.score==null?'Unrated':'★ '+w.score.toFixed(1),'rating'));
  const body=node('div',null,'content');
  if(w.description)body.append(node('p',w.description));
