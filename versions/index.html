@@ -2,6 +2,11 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Versions · BlossomMarket</title><link rel="icon" href="../icon.png">
+<meta property="og:title" content="BlossomMarket · Versions">
+<meta property="og:description" content="Browse patch notes, check the latest Fabric beta and download a build for your Minecraft version.">
+<meta property="og:image" content="https://bm.ro-mihaiu.xyz/icon.png">
+<meta property="og:url" content="https://bm.ro-mihaiu.xyz/versions/">
+<meta name="theme-color" content="#ffa4cc">
 <style>
 *{box-sizing:border-box}
 body{margin:auto;padding:36px 5%;max-width:860px;min-height:100vh;background:radial-gradient(ellipse at 68% 12%,#341942,transparent 58%),#160e1e;color:#ffefd6;font:16px/1.55 system-ui}
@@ -15,10 +20,10 @@ ul{padding:0}li{padding:16px 0;border-top:1px solid #48354e}li a{margin-right:au
 details{flex-basis:100%;min-width:0}summary{cursor:pointer;color:#ffa4cc;font-weight:650}
 .notes{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:12px 0 20px}
 </style></head><body>
-<nav><img src="../icon.png" alt="" width="44" height="44"><a href="../">← BlossomMarket</a></nav>
+<nav><img src="../icon.png" alt="" width="44" height="44"><a href="../">← BlossomMarket</a><a href="/guides/">Guides</a></nav>
 <h1>Versions &amp; changelogs</h1>
 <section aria-live="polite">
-<strong id="latest">Checking GitHub Releases…</strong>
+<strong><a id="latest" href="./v0.3.8/">v0.3.8 · Release notes</a></strong>
 <div id="changes" class="notes"></div>
 <p id="info">Choose the Fabric jar that matches your Minecraft version. Remove older BlossomMarket jars before launching.</p>
 <a id="link" class="action" href="https://github.com/ro-mihaiu/bm/releases">All GitHub releases ↗</a>
@@ -30,6 +35,7 @@ details{flex-basis:100%;min-width:0}summary{cursor:pointer;color:#ffa4cc;font-we
 const $=id=>document.getElementById(id);
 const repo='ro-mihaiu/bm';
 const url=r=>'https://github.com/'+repo+'/releases/tag/'+encodeURIComponent(r.tag_name);
+const page=r=>/^v\d+\.\d+\.\d+$/.test(r.tag_name)?'/versions/'+r.tag_name+'/':url(r);
 const date=r=>new Date(r.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const highlights={
  'v0.3.6':[
@@ -58,6 +64,7 @@ async function releases(){
    .sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at));
   if(!first){$('latest').textContent='No releases published yet';return;}
   $('latest').textContent='Latest · '+first.tag_name+(first.prerelease?' · Beta':'');
+  $('latest').href=page(first);
   $('changes').textContent=notes(first);
   $('info').prepend('Published '+date(first)+'. ');
   $('link').href=url(first);
@@ -65,16 +72,20 @@ async function releases(){
   $('older').hidden=!rest.length;
   for(const r of rest){
    const li=document.createElement('li'),a=document.createElement('a'),time=document.createElement('time');
-   a.href=url(r);a.textContent=r.tag_name+(r.prerelease?' · Beta':'')+' ↗';
+   a.href=page(r);a.textContent=r.tag_name+(r.prerelease?' · Beta':'')+' →';
    time.textContent=date(r);const details=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('div');
    summary.textContent='What changed in '+r.tag_name+'?';
    body.className='notes';body.textContent=notes(r);
    details.append(summary,body);li.append(a,time,details);$('list').append(li);
   }
  }catch{
-  $('latest').textContent='v0.3.6 · Saved changelog';
-  $('changes').textContent=notes({tag_name:'v0.3.6'});
-  $('info').prepend('Couldn’t check for newer releases. ');
+  $('latest').textContent='v0.3.8 · Saved release notes';
+  $('changes').textContent='Couldn’t load the live release list. Check GitHub for newer downloads.';
+  $('older').hidden=false;
+  for(const tag_name of ['v0.3.7','v0.3.6','v0.3.4','v0.3.1','v0.3.0','v0.2.7','v0.2.5']){
+   const li=document.createElement('li'),a=document.createElement('a');
+   a.href=page({tag_name});a.textContent=tag_name+' →';li.append(a);$('list').append(li);
+  }
  }
 }
 releases();
