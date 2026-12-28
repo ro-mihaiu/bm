@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warp lookup · BlossomMarket</title>
+<body style="background:#160e1e;color:#ffefd6;font:18px system-ui;padding:8%">
+<script>
+if(/^\/(cherry|spirit|lotus|tulip)\/(?!\.{1,2}\/?$)[-a-z0-9_.]{1,48}\/?$/i.test(location.pathname))
+ location.replace('/?warp='+encodeURIComponent(location.pathname.slice(1).toLowerCase().replace(/\/$/,'')));
+</script>
+<p>Looking for a player warp? <a style="color:#ffa4cc" href="/">Open BlossomMarket</a></p>
+</body></html>
