@@ -266,7 +266,7 @@ function row(w,items){
   head.src='https://mc-heads.net/avatar/'+w.ownerUuid+'/32';
   name.append(head);
  }
- name.append(node('strong',w.name),node('small','Owned by '+w.owner+(w.verified?' ✓':'')+(w.coOwners?', '+w.coOwners.split(',').join(', '):'')),node('small','Added by '+(w.addedBy||'Unknown')+' · '+(w.category||'other').replaceAll('_',' ')),node('small',age(w.updated)));
+ name.append(node('strong',w.name),node('small','Owned by '+w.owner+(w.verified?' ✓':'')+(w.coOwners?', '+w.coOwners.split(',').join(', '):'')),node('small','Added by '+(w.addedBy?w.addedBy+(w.contributorVerified?' ✓ verified':' (unverified)'):'Unknown')+' · '+(w.category||'other').replaceAll('_',' ')),node('small',age(w.updated)));
  card.append(name,node('span',items.length+(items.length===1?' item':' items')),node('span',w.score==null?'Unrated':'★ '+w.score.toFixed(1),'rating'));
  if(!route){
   card.href='/'+chosen.textContent.toLowerCase()+'/'+encodeURIComponent(w.name);
@@ -312,7 +312,7 @@ function row(w,items){
    if(side.value==='stock'?!(o.sell&&o.stock):side.value&&!o[side.value])continue;
    const line=node('div',null,'item'),info=node('div');
    const label=o.buy&&o.sell?'Buys & sells':o.buy?'Buys':'Sells';
-   info.append(node('code',normalize(id.replace(/^blossom:/,''))),node('small',label+(o.sell?(o.stock?' · In stock':' · Out of stock'):''),o.sell?(o.stock?'available':'out'):''));
+   info.append(node('code',normalize(id.replace(/^blossom:/,''))),node('small',label+(o.buy&&o.full?' · Buy chest full':'')+(o.sell?(o.stock?' · In stock':' · Out of stock'):''),o.sell?(o.stock?'available':'out'):''));
    line.append(itemIcon(id),info);rows.push(line);
   }
   count.textContent=items.length?rows.length+' of '+items.length+' items':'No items listed yet.';
