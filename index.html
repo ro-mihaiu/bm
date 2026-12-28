@@ -134,7 +134,7 @@ body.single .filters,body.single .realms,body.single .intro,body.single #stats{d
 <div id="list"></div>
 <noscript>Enable JavaScript to load the warp directory.</noscript>
 </main>
-<footer><a href="privacy.html">Privacy &amp; terms</a><span>Player-reported listings · Check stock in game</span><a href="https://github.com/ro-mihaiu/bm">GitHub ↗</a><span>Fabric · Minecraft Java</span></footer>
+<footer><a href="https://items.blossomcraft.org/" rel="noreferrer">Item icons · BlossomCraft ↗</a><a href="privacy.html">Privacy &amp; terms</a><span>Player-reported listings · Check stock in game</span><a href="https://github.com/ro-mihaiu/bm">GitHub ↗</a><span>Fabric · Minecraft Java</span></footer>
 <script>
 const $=id=>document.getElementById(id);
 const search=$('search'), action=$('action'), stock=$('stock'), list=$('list');
@@ -176,7 +176,18 @@ function notice(text,retry=false){
  }
  list.replaceChildren(box);
 }
-let iconRequest;
+let iconRequest,localIcons;
+function localIcon(id,box){
+ localIcons??=fetch('/icons/index.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+ return localIcons.then(index=>{
+  const n=index[id.slice(8)];
+  if(!Number.isInteger(n)||n<0)return false;
+  const sprite=node('span');
+  sprite.setAttribute('style','display:block;width:32px;height:32px;image-rendering:pixelated;background:url("/icons/'+Math.floor(n/256)+'.webp") -'+(n%16)*32+'px -'+(Math.floor(n/16)%16)*32+'px no-repeat');
+  box.replaceChildren(sprite);
+  return true;
+ });
+}
 function itemIcon(id){
  const box=node('span','✿','item-icon');
  const img=node('img');
@@ -189,12 +200,15 @@ function itemIcon(id){
   img.src=url;
  }
  if(id.startsWith('blossom:')){
+  localIcon(id,box).then(found=>{
+  if(found)return;
   iconRequest??=fetch('https://blossommarket.mihaicpm75.workers.dev/public/icons',{referrerPolicy:'no-referrer'})
    .then(r=>r.ok?r.json():{}).catch(()=>({}));
   iconRequest.then(index=>{
    const path=index[id];
    if(/^(Icons|Misc_Icons)\/[a-z0-9_-]+\.(png|gif|webp|jpe?g)$/i.test(path))
     display('https://items.blossomcraft.org/static/images/'+path);
+  });
   });
  }else if(/^[a-z0-9_]+$/.test(id)){
   const base='https://assets.mcasset.cloud/1.21.4/assets/minecraft/textures/';
