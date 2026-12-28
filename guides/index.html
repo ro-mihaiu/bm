@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guides · BlossomMarket</title><link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://bm.ro-mihaiu.xyz/guides/">
+<meta property="og:title" content="BlossomMarket · Player guides">
+<meta property="og:description" content="Install BlossomMarket, find items on your realm, scan ChestShop signs and share editing access with your warp managers.">
+<meta property="og:image" content="https://bm.ro-mihaiu.xyz/icon.png">
+<meta property="og:url" content="https://bm.ro-mihaiu.xyz/guides/">
+<meta name="theme-color" content="#ffa4cc">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:32px 5% 56px;max-width:1080px;background:radial-gradient(ellipse 75% 620px at 75% 0,#341942,transparent),#160e1e;color:#ffefd6;font:16px/1.6 system-ui}
+a{color:#ffa4cc;font-weight:650;text-underline-offset:4px}a:hover{color:#ffefd6}
+nav,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav a:first-of-type{margin-right:auto}nav img{border-radius:8px;image-rendering:pixelated}
+h1,h2,aside b,code{font-family:ui-monospace,monospace}
+h1{font-size:clamp(38px,7vw,68px);letter-spacing:-.06em;text-shadow:0 4px #66385e;margin:32px 0 0;line-height:1.15}
+span,li::marker{color:#ffa4cc}
+main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:40px;margin:34px 0}
+aside{align-self:start;position:sticky;top:24px;padding:18px;border:1px solid #735379;border-radius:12px;background:#27192e}
+aside a{display:block;margin-top:12px;text-decoration:none}
+section{scroll-margin:20px;padding:26px 0;border-top:1px solid #48354e}
+section:first-child{padding-top:0;border:0}
+h2{font-size:24px;margin:0 0 14px;line-height:1.3}
+p,li{color:#e2d4eb}b,strong{color:#ffefd6}li{margin:8px 0}ol{padding-left:24px}
+code{font-size:.92em;color:#ffdfa7;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;padding:14px 18px;background:#27192e;border-left:3px solid #ffa4cc;border-radius:4px}
+small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-top:1px solid #48354e;padding-top:20px}
+@media(max-width:760px){main{display:block}aside{position:static;display:flex;gap:10px 16px;flex-wrap:wrap;margin-bottom:26px}aside a{margin:0}aside b{width:100%}}
+</style></head><body>
+<nav><img src="/icon.png" alt="" width="44" height="44"><a href="/">← BlossomMarket</a><a href="/versions/">Versions</a><a href="/credits/">Credits</a></nav>
+<h1>Player <span>Guides</span></h1>
+<p>Start with <code>/bm version</code> to check your build. Some features below require a newer beta.</p>
+<main>
+<aside aria-label="Guide topics"><b>Jump to</b>
+<a href="#install">Installation</a><a href="#search">Finding items</a><a href="#list">Listing a warp</a><a href="#scan">Scanning signs</a><a href="#manage">Manager access</a><a href="#help">Troubleshooting</a></aside>
+<div>
+<section id="install"><h2>Install the mod</h2>
+<ol><li>Check your Minecraft Java version. Open <a href="/versions/">Versions</a>, pick a release and follow its GitHub download link.</li>
+<li>Choose the JAR that matches your game. For example, Minecraft 26.1.2 uses the <code>mc26.1-26.1.2.jar</code> build when available.</li>
+<li>Close the game. Use a Fabric profile with Fabric API. Remove older BlossomMarket JARs and put the new one in that profile’s mods folder.</li>
+<li>Restart Minecraft, join Cherry, Spirit, Tulip or Lotus, then type <code>/bm gui</code>.</li></ol>
+<p>On Linux with Lunar 26.1.2, the folder is <code>~/.lunarclient/profiles/26.1.2/mods/</code>.</p></section>
+<section id="search"><h2>Find an item</h2>
+<p>Try <code>/find diamond</code>. Results come from the realm you’re on. Visit a shop with <code>/pw shopname</code> to check the price.</p>
+<p><small>v0.3.9+ · Trade filters</small><br>Think from the shop’s side. If you have diamonds to sell, look for a shop that <strong>buys</strong> them. If you want diamonds, look for a shop that <strong>sells</strong> them.</p>
+<pre><code>/find diamond buy
+/find diamond sell stock
+/find diamond sell rated</code></pre>
+<p><small>v0.4.6+ · Quoted names</small><br>Type the opening quote and press Tab for suggestions. Item Database can supply extra names when installed.</p>
+<pre><code>/find "Spawner Key" sell
+/find "Block of Raw Iron" buy</code></pre>
+<p>On older builds, use an item ID such as <code>/find blossom:spawner_key</code>. Stock is reported by players and can change.</p></section>
+<section id="list"><h2>List a player warp</h2>
+<p>Check <code>/bm warps</code> first. If the warp is missing, replace <code>myshop</code> and <code>Alex</code> with the warp name and owner’s Minecraft username.</p>
+<pre><code>/bm addwarp myshop Alex
+/bm edit myshop menu</code></pre>
+<p>Use the editor or update the listing in chat. If an item has both directions, specify which one you want to remove.</p>
+<pre><code>/bm edit myshop add both diamond
+/bm edit myshop stock diamond out
+/bm edit myshop remove buy diamond</code></pre>
+<p><small>v0.3.9+ · Categories and descriptions</small></p>
+<pre><code>/bm about myshop farm Public crop farm near spawn</code></pre></section>
+<section id="scan"><h2>Scan ChestShop signs</h2>
+<small>v0.4.3+ · BlossomCraft sign format</small>
+<ol><li>Visit the warp through the Player Warps menu or <code>/pw myshop</code>. Wait for the shops to load.</li>
+<li>Open the preview or run <code>/bm scan myshop Alex</code>. Check the owner. Only matching signs in loaded chunks within 48 blocks count.</li>
+<li>Review buying and selling directions. Click an item to exclude it. New sale items start as in stock, so check stock after saving.</li>
+<li>Publish a new listing or merge items into one you can edit. Merging keeps previously listed items. Prices are omitted.</li></ol>
+<p>For a large shop, move closer to signs you missed and scan again. Automatic previews can be switched off in <code>/bm settings</code>.</p></section>
+<section id="manage"><h2>Give a manager access</h2>
+<small>v0.3.9+ · Read-only previews from v0.4.5</small>
+<p>The profile that created the listing controls editing. Entering the owner’s name alone doesn’t grant permission.</p>
+<ol><li>The manager runs <code>/bm managerid</code> and shares the public ID starting with <code>bm-</code>. Keep the private <code>.key</code> file secret.</li>
+<li>The listing creator joins the same realm and replaces <code>&lt;ID&gt;</code> with that public ID.</li></ol>
+<pre><code>/bm grant myshop &lt;ID&gt;</code></pre>
+<p>Use <strong>Recheck access</strong> in the scan preview. To remove access later, the creator runs <code>/bm revoke myshop &lt;ID&gt;</code>.</p></section>
+<section id="help"><h2>Something went wrong?</h2>
+<p>If commands are missing, check that only one BlossomMarket JAR is installed and restart the game. If results look wrong, check the realm shown in chat.</p>
+<p>From v0.3.9, <code>/bm server</code> shows how your realm was detected. Use <code>/bm debug</code> to copy diagnostics. In the <a href="https://discord.gg/UCUpA4nwkv">Discord support server</a>, include those details, what you tried and what happened. Leave out private files and personal information.</p></section>
+</div></main>
+<footer><a href="/privacy.html">Privacy &amp; terms</a><a href="#install">Back to installation ↑</a></footer>
+</body></html>
