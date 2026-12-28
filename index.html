@@ -100,6 +100,18 @@ body.single .filters,body.single .realms,body.single .intro,body.single #stats{d
 .cube img:nth-child(1){transform:matrix(1,.5,-1,.5,16,0)}
 .cube img:nth-child(2){transform:matrix(1,.5,0,1,0,8);filter:brightness(.85)}
 .cube img:nth-child(3){transform:matrix(1,-.5,0,1,16,16);filter:brightness(.65)}
+/* Project the three nested parts of the 26.4 beacon separately. */
+.beacon{position:relative;width:32px;height:32px}
+.beacon .cube{position:absolute;inset:0}
+.beacon .cube:first-child img{width:12px;height:3px}
+.beacon .cube:first-child img:first-child{height:12px;transform:matrix(1,.5,-1,.5,16,13)}
+.beacon .cube:first-child img:nth-child(2){transform:matrix(1,.5,0,1,4,19)}
+.beacon .cube:first-child img:nth-child(3){transform:matrix(1,-.5,0,1,16,25)}
+.beacon .cube:nth-child(2){filter:drop-shadow(0 0 2px #60fff980)}
+.beacon .cube:nth-child(2) img{width:10px;height:11px;object-position:center}
+.beacon .cube:nth-child(2) img:first-child{height:10px;transform:matrix(1,.5,-1,.5,16,2)}
+.beacon .cube:nth-child(2) img:nth-child(2){transform:matrix(1,.5,0,1,6,7)}
+.beacon .cube:nth-child(2) img:nth-child(3){transform:matrix(1,-.5,0,1,16,12)}
 .item-icon.enchanted{position:relative}
 .item-icon.enchanted::after{content:"";position:absolute;inset:3px;background:linear-gradient(130deg,#d180ff44 20%,#efc5ffca 35%,#9a44ff66 46%,#d897ff99 75%,#c97cff55 80%);mask:url(https://assets.mcasset.cloud/26.4/assets/minecraft/textures/item/golden_apple.png) center/contain no-repeat;mix-blend-mode:screen}
 .inventory-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0 6px}
@@ -207,22 +219,38 @@ function vanillaIcon(id){
  if(/^(anni|anniversary)_?token$/.test(name))return 'nether_star';
  if(/(^|_)spawner$|^spawner_/.test(name))return 'spawner';
  if(name==='nether_spear'||name==='netherite_spear')return 'netherite_spear';
+ if(name==='beacon')return name;
  if(name==='enchanted_golden_apple')return name;
  if(name.startsWith('enchanted_book_'))return 'enchanted_book';
  const box=/^((?:[a-z_]+_)?shulker_box)(?:_|$)/.exec(name);
  if(box)return box[1];
  return id.replace(/^minecraft:/,'');
 }
-function cubeIcon(box,tiles,fallback){
+function cubeLayer(tiles,onerror){
  const cube=node('span',null,'cube');
  for(const tile of tiles){
   const face=node('img');
   face.alt='';face.loading='lazy';face.referrerPolicy='no-referrer';
-  face.onerror=()=>{if(box.children[0]===cube)fallback()};
+  face.onerror=onerror;
   face.src=textures+'block/'+tile+'.png';
   cube.append(face);
  }
+ return cube;
+}
+function cubeIcon(box,tiles,fallback){
+ const cube=cubeLayer(tiles,()=>{if(box.children[0]===cube)fallback()});
  box.replaceChildren(cube);
+}
+function beaconIcon(box){
+ const model=node('span',null,'beacon');
+ for(const tile of ['obsidian','beacon','glass']){
+  const layer=cubeLayer([tile,tile,tile],()=>{
+   if(tile!=='beacon')layer.remove();
+   else if(box.children[0]===model)box.replaceChildren(node('span','✿'));
+  });
+  model.append(layer);
+ }
+ box.replaceChildren(model);
 }
 function itemIcon(id){
  id=vanillaIcon(id);
@@ -249,7 +277,8 @@ function itemIcon(id){
   });
  }else if(/^[a-z0-9_]+$/.test(id)){
   const tiles=cubes.has(id)?[id,id,id]:Object.hasOwn(faces,id)?faces[id]:null;
-  if(tiles)cubeIcon(box,tiles,()=>display(textures+'block/'+tiles[1]+'.png'));
+  if(id==='beacon')beaconIcon(box);
+  else if(tiles)cubeIcon(box,tiles,()=>display(textures+'block/'+tiles[1]+'.png'));
   else if(id==='enchanted_golden_apple'){
    box.className+=' enchanted';
    display(textures+'item/golden_apple.png');
