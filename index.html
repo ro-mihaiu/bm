@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BlossomMarket • Player Warps</title>
@@ -74,6 +75,18 @@ summary{gap:9px;font-size:14px;padding:12px 4px}
 footer{gap:10px}
 }
 @media(max-width:420px){.brand{width:100%}nav{justify-content:space-between}}
+
+.avatar{width:32px;height:32px;border-radius:4px;image-rendering:pixelated;float:left;margin:6px 12px 0 0}
+#stats{margin:8px 0 18px;font:600 14px/1.6 ui-monospace,monospace;color:#e5c7f5}
+.content p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.content a{display:inline-block;margin:8px 16px 8px 0}
+.filters{flex-wrap:wrap}
+.filters input{flex:1 1 270px}
+.filters select{min-width:120px}
+#return{display:inline-block;margin:18px 0}
+#return[hidden]{display:none}
+body.single .filters,body.single .realms,body.single .intro,body.single #stats{display:none}
+@media(max-width:520px){.avatar{float:none;display:block}.filters input{flex-basis:100%}.filters select{flex:1 1 44%}summary{grid-template-columns:1fr auto auto}summary .rating{grid-column:2;grid-row:2}summary>div{grid-row:span 2}summary:after{grid-column:3;grid-row:1/3}}
 </style>
 </head>
 <body>
@@ -84,9 +97,10 @@ footer{gap:10px}
 <a class="download" href="versions/">Versions</a>
 </nav></header>
 <main>
+<a id="return" hidden href="/">← All warps</a>
 <section class="intro">
 <div><h1>Player <span>Warps</span></h1>
-<p>Find shops on BlossomCraft and see what they buy and sell.</p></div>
+<p>Find shops, farms, builds and events across BlossomCraft.</p></div>
 <img src="support.webp" alt="" width="256" height="256" style="height:auto">
 </section>
 <p style="margin:0 0 22px;padding:10px 16px;border-left:3px solid var(--pink);background:var(--panel)">Own a playerwarp and don’t want it listed here? Please DM <a style="color:var(--pink);text-decoration:underline" href="https://discord.ro-mihaiu.xyz" rel="noreferrer">ro_mihaiu</a> as soon as possible. Include the warp name and server.</p>
@@ -97,11 +111,14 @@ footer{gap:10px}
 <button style="--tone:#ffda8b" aria-pressed="false">Tulip</button>
 </div>
 <div class="filters">
-<input id="search" type="search" aria-label="Search items, warps, owners or UUIDs" placeholder="Search items, warps, owners or UUIDs">
+<input id="search" type="search" aria-label="Search items, warps, owners or UUIDs" placeholder="Search items, warps, descriptions or owners">
+<select id="category" aria-label="Warp category"><option value="">All categories</option><option value="shop">Shops</option><option value="rental">Rentals</option><option value="farm">Farms</option><option value="event">Events</option><option value="maze">Mazes</option><option value="build">Builds</option><option value="other">Other</option></select>
+<select id="order" aria-label="Sort warps"><option value="name">Name A–Z</option><option value="created">Recently added</option><option value="updated">Last updated</option><option value="score">Top rated</option></select>
 <select id="action" aria-label="Trade direction"><option value="">All trades</option><option value="buy">Shop buys</option><option value="sell">Shop sells</option></select>
 <select id="stock" aria-label="Stock"><option value="">All stock</option><option value="in">In stock</option><option value="out">Out of stock</option></select>
 </div>
 <div class="row"><h2 id="heading">Cherry</h2><button id="refresh">↻ Refresh</button></div>
+<p id="stats"></p>
 <div id="list"></div>
 <noscript>Enable JavaScript to load the warp directory.</noscript>
 </main>
@@ -111,6 +128,24 @@ const $=id=>document.getElementById(id);
 const search=$('search'), action=$('action'), stock=$('stock'), list=$('list');
 const realms=[...document.querySelectorAll('.realms button')];
 let chosen=realms[0], catalog=null, active;
+const params=new URLSearchParams(location.search);
+const route=/^(cherry|spirit|tulip|lotus)\/([-a-z0-9_.]{1,48})$/.exec(params.get('warp')||'');
+const selected=route?.[1]||params.get('realm');
+chosen=realms.find(b=>b.textContent.toLowerCase()===selected)||chosen;
+if(route){
+ document.body.classList.add('single');
+ $('return').hidden=false;
+ $('return').href='/?realm='+selected;
+ $('return').textContent='← All '+chosen.textContent+' warps';
+ history.replaceState(null,'','/'+route[0]);
+ document.title=route[2]+' • '+chosen.textContent+' • BlossomMarket';
+}
+function age(time){
+ if(!time)return 'Update date unknown';
+ const hours=Math.max(0,Math.floor((Date.now()/1000-time)/3600));
+ const days=Math.floor(hours/24);
+ return (days>=30?'⚠ Possibly outdated · ':'')+'Updated '+(days?days+'d ago':hours?hours+'h ago':'within the hour');
+}
 function node(tag,text,cls){
  const el=document.createElement(tag);
  if(text!=null)el.textContent=text;
@@ -132,9 +167,26 @@ function notice(text,retry=false){
 function row(w,items,expand){
  const details=node('details'), summary=node('summary'), name=node('div');
  details.open=expand;
- name.append(node('strong',w.name),node('small','by '+w.owner));
+ if(/^[0-9a-f]{32}$/.test(w.ownerUuid)){
+  const head=node('img',null,'avatar');
+  head.alt='';head.loading='lazy';head.referrerPolicy='no-referrer';
+  head.onerror=()=>head.remove();
+  head.src='https://mc-heads.net/avatar/'+w.ownerUuid+'/32';
+  name.append(head);
+ }
+ name.append(node('strong',w.name),node('small','by '+w.owner+(w.verified?' ✓ Verified owner':'')+' · '+(w.category||'other')),node('small',age(w.updated)));
  summary.append(name,node('span',items.length+(items.length===1?' item':' items')),node('span',w.score==null?'Unrated':'★ '+w.score.toFixed(1),'rating'));
  const body=node('div',null,'content');
+ if(w.description)body.append(node('p',w.description));
+ if(w.created)body.append(node('small','Added '+new Date(w.created*1000).toLocaleDateString()),node('br'));
+ const link=node('a','Open warp page ↗');
+ link.href='/'+chosen.textContent.toLowerCase()+'/'+encodeURIComponent(w.name);
+ if(!route)body.append(link);
+ else{
+  const share=node('button','Copy page link');
+  share.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);share.textContent='Link copied'}catch{window.prompt('Copy link',location.href)}};
+  body.append(share,node('br'));
+ }
  if(/^[0-9a-f]{32}$/.test(w.ownerUuid)){
   const profile=node('a','View '+w.owner+' on NameMC ↗');
   profile.href='https://namemc.com/profile/'+w.ownerUuid.replace(/^(.{8})(.{4})(.{4})(.{4})(.+)$/,'$1-$2-$3-$4-$5');
@@ -142,7 +194,7 @@ function row(w,items,expand){
   profile.target='_blank';
   body.append(profile);
  }else body.append(node('small','Owner profile unavailable'));
- if(!items.length)body.append(node('p','No items listed yet.'));
+ if(!items.length&&!w.description)body.append(node('p','No items listed yet.'));
  for(const [id,o] of items){
   const line=node('div',null,'row item');
   const label=o.buy&&o.sell?'Buys & sells':o.buy?'Buys':'Sells';
@@ -167,15 +219,21 @@ function render(){
  if(!catalog)return;
  const q=normalize(search.value.trim());
  const results=[];
- for(const w of catalog){
-  const direct=(w.ownerUuid && w.ownerUuid===search.value.trim().toLowerCase().replaceAll("-","")) || [w.name,w.owner].some(value=>normalize(value).includes(q));
+ const key=$('order').value;
+ const sorted=[...catalog].sort((a,b)=>key==='name'?a.name.localeCompare(b.name):(b[key]||0)-(a[key]||0));
+ for(const w of sorted){
+  if(route&&w.name!==route[2])continue;
+  if($('category').value&&$('category').value!==(w.category||'other'))continue;
+  const direct=(w.ownerUuid && w.ownerUuid===search.value.trim().toLowerCase().replaceAll("-","")) || [w.name,w.owner,w.description||"",w.category||""].some(value=>normalize(value).includes(q));
   const items=Object.entries(w.items).filter(([id,o])=>
     (direct||normalize(id).includes(q))&&(!action.value||o[action.value])&&
     (!stock.value||(o.sell&&o.stock===(stock.value==='in'))));
-  if(items.length||(direct&&!action.value&&!stock.value))results.push(row(w,items,!direct));
+  if(items.length||(direct&&!action.value&&!stock.value))results.push(row(w,items,!!route||!direct));
  }
  $('heading').textContent=chosen.textContent+' · '+results.length+(results.length===1?' warp':' warps');
+ if(route)$('heading').textContent=chosen.textContent+' / '+route[2];
  if(results.length)list.replaceChildren(...results);
+ else if(route)notice('This warp is no longer listed or the link is incorrect.');
  else if(!catalog.length)notice('No player warps listed on '+chosen.textContent+' yet.');
  else notice('No matches. Try another item or change your filters.');
 }
@@ -185,6 +243,7 @@ async function load(button,refresh=false){
  const timeout=setTimeout(()=>request.abort(),12000);
  chosen=button;
  catalog=null;
+ $('stats').textContent='';
  realms.forEach(b=>b.setAttribute('aria-pressed',String(b===chosen)));
  const realm=chosen.textContent;
  $('heading').textContent=realm;
@@ -196,10 +255,13 @@ async function load(button,refresh=false){
   if(active!==request)return;
   if(!Array.isArray(data.warps))throw Error();
   catalog=data.warps;
+  const trades=catalog.flatMap(w=>Object.entries(w.items));
+  $('stats').textContent=new Set(trades.map(([id])=>id)).size+' unique items · '+trades.filter(([,o])=>o.buy).length+' buy offers · '+trades.filter(([,o])=>o.sell).length+' sell offers across '+realm;
   render();
  }catch{
   if(active===request){
    catalog=null;
+ $('stats').textContent='';
    notice('Couldn’t load '+realm+' warps. Check your connection and try again.',true);
   }
  }finally{clearTimeout(timeout)}
@@ -213,6 +275,7 @@ action.onchange=()=>{
  render();
 };
 stock.onchange=render;
+$('category').onchange=$('order').onchange=render;
 load(chosen);
 </script>
 </body>
