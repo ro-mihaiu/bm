@@ -45,12 +45,20 @@ const repo='ro-mihaiu/bm';
 const url=r=>'https://github.com/'+repo+'/releases/tag/'+encodeURIComponent(r.tag_name);
 const page=r=>/^v\d+\.\d+\.\d+$/.test(r.tag_name)?'/versions/'+r.tag_name+'/':url(r);
 const date=r=>new Date(r.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-function preview(r){
- if(r.tag_name==='v0.6.9')return ['Browse warps and settings in a 5×9 chest menu.','Pick a glass color or turn on the animated rainbow.'];
+async function preview(r){
+ if(page(r).startsWith('/')){
+  try{
+   const res=await fetch(page(r),{signal:AbortSignal.timeout(5000)});
+   if(res.ok){
+    const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+    const notes=Array.from(doc.querySelectorAll('main section ul li'),li=>li.textContent);
+    if(notes.length)return notes;
+   }
+  }catch{ /* Fall back to the release body while Pages deploys. */ }
+ }
  return (r.body||'').split(/^## Downloads/m)[0].split(/\r?\n/)
-  .filter(line=>/^[-*] /.test(line)).slice(0,2)
-  .map(line=>line.slice(2).replace(/[*][*]|\x60/g,'').trim())
-  .map(line=>line.length>112?line.slice(0,110).replace(/\s+\S*$/,'')+'…':line);
+  .filter(line=>/^[-*] /.test(line))
+  .map(line=>line.slice(2).replace(/[*][*]|\x60/g,'').trim());
 }
 async function releases(){
  try{
@@ -62,11 +70,6 @@ async function releases(){
   if(!first){$('latest').textContent='No releases published yet';return;}
   $('latest').textContent='Latest · '+first.tag_name+(first.prerelease?' · Beta':'');
   $('latest').href=page(first);
-  for(const line of preview(first)){
-   const item=document.createElement('li');
-   item.textContent=line;
-   $('changes').append(item);
-  }
   $('info').prepend('Published '+date(first)+' · ');
   $('link').href=url(first);
   $('link').textContent='Download on GitHub ↗';
@@ -75,6 +78,11 @@ async function releases(){
    const li=document.createElement('li'),a=document.createElement('a'),time=document.createElement('time');
    a.href=page(r);a.textContent=r.tag_name+(r.prerelease?' · Beta':'')+' →';
    time.textContent=date(r);li.append(a,time);$('list').append(li);
+  }
+  for(const line of await preview(first)){
+   const item=document.createElement('li');
+   item.textContent=line;
+   $('changes').append(item);
   }
  }catch{
   $('latest').textContent='v0.6.9 · Saved release notes';
