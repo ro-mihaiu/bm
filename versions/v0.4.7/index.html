@@ -24,11 +24,18 @@ span,li::marker{color:#ffa4cc}section{padding:clamp(16px,4vw,30px);border:1px so
 h2{margin:0}ul{padding-left:22px}li{margin:12px 0;overflow-wrap:anywhere}p{color:#d6c6df}
 .action{display:inline-block;background:#ffa4cc;color:#301126;padding:10px 16px;border-radius:7px;box-shadow:0 3px #a44576;text-decoration:none}
 footer{justify-content:space-between}
-</style></head><body>
-<nav><img src="/icon.png" alt="" width="44" height="44"><a href="/versions/">← All versions</a></nav>
+</style><link rel="stylesheet" href="/navigation.css"></head><body>
+<header class="site-header"><nav aria-label="Main">
+<a class="site-name" href="/"><img src="/icon.png" alt="" width="42" height="42"><span><b>Blossom</b>Market</span></a>
+<a href="https://discord.gg/UCUpA4nwkv">Discord ↗</a>
+<a href="/guides/">Guides</a>
+<a href="/credits/">Credits</a>
+<a class="site-download" href="/versions/">Versions</a>
+</nav></header>
+<div class="page-content"><a href="/versions/">← All versions</a>
 <main><h1>BlossomMarket <span>v0.4.7</span></h1>
 <section><h2>What changed</h2><ul><li>Browse clickable item grids for warps, searches and history. Scans cover 96 loaded blocks and show additions separately. Improved custom item matching and corrected the creator credits.</li><li>Search by quoted item name with /find &quot;Spawner Key&quot; sell or /find &quot;Diamond Sword&quot; buy. Press Tab inside quotes for suggestions, including loaded Item Database names when available.</li><li>Shop scans check access before publishing. Read-only listings explain how to request manager access. Owner mismatches and failed saves can be rechecked without losing your selection.</li><li>A colored chat message confirms your realm on arrival. Toggle Realm confirmations in /bm settings. Searches still switch immediately.</li><li>Recognizes BlossomCraft’s Buying and Selling signs, including custom item names, and reads the selected warp and owner from Player Warps. Sponsor purchases are ignored. Review the suggested category before registering a scanned shop.</li><li>Preview nearby ChestShop signs after visiting a warp or with /bm scan. Review the warp, owner and items before publishing. No prices are stored.</li><li>Autocomplete now includes locally named inventory items and listed custom items. Click vanilla item icons in the editor to search for them. Search by shop direction, stock, rating or recent edits. Added history, clickable visits, realm diagnostics, a configurable shortcut, settings and favorite inventory alerts.</li><li>Listings now support descriptions, categories, managers, private reports, update dates and 30-day warnings.</li></ul>
 <p>Choose the Fabric JAR for your Minecraft version. Remove older BlossomMarket JARs before launching.</p>
 <a class="action" href="https://github.com/ro-mihaiu/bm/releases/tag/v0.4.7">Download v0.4.7 on GitHub ↗</a></section></main>
 <footer><a href="/">Player Warps</a><a href="https://discord.ro-mihaiu.xyz">Support ↗</a></footer>
-</body></html>
+</div></body></html>

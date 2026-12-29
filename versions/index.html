@@ -20,8 +20,15 @@ h2,section strong{font-size:18px;margin:0}ul{padding-left:20px}li{margin:8px 0;o
 footer{justify-content:space-between;margin-top:24px}
 #list{padding:0}#list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:11px 0;border-bottom:1px solid #48354e;margin:0}
 #latest{display:inline-block;margin-bottom:4px}
-</style></head><body>
-<nav><img src="../icon.png" alt="" width="44" height="44"><a href="../">← BlossomMarket</a><a href="/guides/">Guides</a></nav>
+</style><link rel="stylesheet" href="/navigation.css"></head><body>
+<header class="site-header"><nav aria-label="Main">
+<a class="site-name" href="/"><img src="/icon.png" alt="" width="42" height="42"><span><b>Blossom</b>Market</span></a>
+<a href="https://discord.gg/UCUpA4nwkv">Discord ↗</a>
+<a href="/guides/">Guides</a>
+<a href="/credits/">Credits</a>
+<a class="site-download" href="/versions/">Versions</a>
+</nav></header>
+<div class="page-content">
 <h1>Versions</h1>
 <section aria-live="polite">
 <strong><a id="latest" href="./v0.6.9/">v0.6.9 · Release notes</a></strong>
@@ -75,4 +82,4 @@ async function releases(){
  }
 }
 releases();
-</script></body></html>
+</script></div></body></html>

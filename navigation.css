@@ -1,0 +1,21 @@
+html{scrollbar-gutter:stable}
+body{margin:0;padding:0;max-width:none}
+.site-header{background:#180e20;border-bottom:1px solid #48354e}
+.site-header nav{box-sizing:border-box;display:flex;align-items:center;gap:18px;flex-wrap:wrap;width:min(980px,92%);min-height:76px;margin:auto;padding:12px 0;font:650 15px/1.5 system-ui}
+.site-header a{color:#ffefd6;text-decoration:none}
+.site-header a:hover,.site-header a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.site-header .site-name{display:flex;align-items:center;gap:10px;margin-right:auto;font:900 21px/1.2 ui-monospace,monospace;letter-spacing:-1px}
+.site-name img{border-radius:8px;image-rendering:pixelated}
+.site-name span{color:#ffefd6}
+.site-name b{color:#ffa4cc}
+.site-header .site-download{background:#ffa4cc;color:#301126;border:1px solid #ffc9dd;border-radius:7px;box-shadow:0 3px #a44576;padding:8px 13px;font-size:14px}
+.page-content{box-sizing:border-box;max-width:740px;margin:auto;padding:24px 20px 52px;font:14px/1.55 system-ui}
+.page-content.wide{max-width:1020px}
+.page-content h1{font:700 clamp(25px,5vw,36px)/1.2 ui-monospace,monospace;letter-spacing:-.05em;text-shadow:0 2px #66385e;margin:8px 0 18px}
+.page-content h2{font-size:18px}
+@media(max-width:670px){
+ .site-header nav{gap:10px;justify-content:space-between;font-size:13px}
+ .site-header .site-name{width:100%;font-size:18px}
+ .site-name img{width:32px;height:32px}
+ .site-header .site-download{padding:5px 8px;font-size:13px}
+}
