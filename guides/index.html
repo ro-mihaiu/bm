@@ -4,7 +4,7 @@
 <title>Guides · BlossomMarket</title><link rel="icon" href="/icon.png">
 <link rel="canonical" href="https://bm.ro-mihaiu.xyz/guides/">
 <meta property="og:title" content="BlossomMarket · Player guides">
-<meta property="og:description" content="Install BlossomMarket, find items on your realm, scan ChestShop signs and share editing access with your warp managers.">
+<meta property="og:description" content="Find the right chest, watch for restocks, list shared warps and check enchanted books and shulker boxes on BlossomCraft.">
 <meta property="og:image" content="https://bm.ro-mihaiu.xyz/icon.png">
 <meta property="og:url" content="https://bm.ro-mihaiu.xyz/guides/">
 <meta name="theme-color" content="#ffa4cc">
@@ -18,23 +18,37 @@ h1,h2,aside b,code{font-family:ui-monospace,monospace}
 h1{font-size:clamp(38px,7vw,68px);letter-spacing:-.06em;text-shadow:0 4px #66385e;margin:32px 0 0;line-height:1.15}
 span,li::marker{color:#ffa4cc}
 main{display:grid;grid-template-columns:215px minmax(0,1fr);gap:40px;margin:34px 0}
-aside{align-self:start;position:sticky;top:24px;padding:18px;border:1px solid #735379;border-radius:12px;background:#27192e}
+aside{max-height:calc(100vh - 48px);overflow:auto;align-self:start;position:sticky;top:24px;padding:18px;border:1px solid #735379;border-radius:12px;background:#27192e}
 aside a{display:block;margin-top:12px;text-decoration:none}
 section{scroll-margin:20px;padding:26px 0;border-top:1px solid #48354e}
+section:target h2{color:#ffa4cc}
 section:first-child{padding-top:0;border:0}
 h2{font-size:24px;margin:0 0 14px;line-height:1.3}
 p,li{color:#e2d4eb}b,strong{color:#ffefd6}li{margin:8px 0}ol{padding-left:24px}
 code{font-size:.92em;color:#ffdfa7;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;padding:14px 18px;background:#27192e;border-left:3px solid #ffa4cc;border-radius:4px}
 small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-top:1px solid #48354e;padding-top:20px}
-@media(max-width:760px){main{display:block}aside{position:static;display:flex;gap:10px 16px;flex-wrap:wrap;margin-bottom:26px}aside a{margin:0}aside b{width:100%}}
+@media(max-width:760px){main{display:block}aside{max-height:none;position:static;display:flex;gap:10px 16px;flex-wrap:wrap;margin-bottom:26px}aside a{margin:0}aside b{width:100%}}
 </style></head><body>
 <nav><img src="/icon.png" alt="" width="44" height="44"><a href="/">← BlossomMarket</a><a href="/versions/">Versions</a><a href="/credits/">Credits</a></nav>
 <h1>Player <span>Guides</span></h1>
 <p>Start with <code>/bm version</code> to check your build. Some features below require a newer beta.</p>
 <main>
 <aside aria-label="Guide topics"><b>Jump to</b>
-<a href="#install">Installation</a><a href="#search">Finding items</a><a href="#list">Listing a warp</a><a href="#scan">Scanning signs</a><a href="#manage">Manager access</a><a href="#help">Troubleshooting</a></aside>
+<a href="#install">Installation</a>
+<a href="#menu">Menu &amp; colors</a>
+<a href="#search">Finding items</a>
+<a href="#locator">Chest locator</a>
+<a href="#alerts">Restock alerts</a>
+<a href="#visits">Visits &amp; favorites</a>
+<a href="#list">Listing a warp</a>
+<a href="#scan">Scanning signs</a>
+<a href="#shared">Shared shops</a>
+<a href="#books">Books &amp; boxes</a>
+<a href="#undo">Undo an edit</a>
+<a href="#manage">Manager access</a>
+<a href="#help">Troubleshooting</a>
+</aside>
 <div>
 <section id="install"><h2>Install the mod</h2>
 <ol><li>Check your Minecraft Java version. Open <a href="/versions/">Versions</a>, pick a release and follow its GitHub download link.</li>
@@ -42,6 +56,13 @@ small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-t
 <li>Close the game. Use a Fabric profile with Fabric API. Remove older BlossomMarket JARs and put the new one in that profile’s mods folder.</li>
 <li>Restart Minecraft, join Cherry, Spirit, Tulip or Lotus, then type <code>/bm gui</code>.</li></ol>
 <p>On Linux with Lunar 26.1.2, the folder is <code>~/.lunarclient/profiles/26.1.2/mods/</code>.</p></section>
+<section id="menu"><h2>Make the chest menu yours</h2>
+<small>v0.6.9+ · Menu colors</small>
+<p>Open <code>/bm gui</code> and hover over an item to see what it does. The comparator opens <strong>Settings</strong>. Green dye means on, gray means off.</p>
+<ol><li>Select <strong>Glass color</strong> in Settings.</li>
+<li>Pick one of the 16 stained panes, clear glass or the prismarine crystals for an animated rainbow.</li>
+<li>Check the bottom row for your new color. The mod saves it on this device. Choose pink to restore the default.</li></ol>
+<p>Use the oak door to go back, the cherry sapling to return to the main menu and the barrier to close. Arrows appear when there’s another page.</p></section>
 <section id="search"><h2>Find an item</h2>
 <p>Try <code>/find diamond</code>. Results come from the realm you’re on. Visit a shop with <code>/pw shopname</code> to check the price.</p>
 <p><small>v0.3.9+ · Trade filters</small><br>Think from the shop’s side. If you have diamonds to sell, look for a shop that <strong>buys</strong> them. If you want diamonds, look for a shop that <strong>sells</strong> them.</p>
@@ -52,6 +73,23 @@ small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-t
 <pre><code>/find "Spawner Key" sell
 /find "Block of Raw Iron" buy</code></pre>
 <p>On older builds, use an item ID such as <code>/find blossom:spawner_key</code>. Stock is reported by players and can change.</p></section>
+<section id="locator"><h2>Find the right chest in a big shop</h2>
+<small>v0.6.2+ · Shop locator</small>
+<p>Looking for a Mending book? From v0.6.3 you can search by enchantment alone or include a level.</p>
+<pre><code>/find mending sell
+/find sharpness V sell</code></pre>
+<p>Click the item in your results to visit the warp. For 60 seconds, the locator highlights the nearest matching loaded sign. Walk closer to the shop floor if the chests haven’t loaded yet.</p>
+<p>Several signs might just say “Enchanted Book”. Check the enchantment and level at the chest before buying.</p></section>
+<section id="alerts"><h2>Get a restock alert</h2>
+<small>v0.6.5+ · Item alerts</small>
+<ol><li>Run <code>/find diamond sell</code>. Leave out <code>stock</code> so you can also see shops that ran out.</li>
+<li>Click the bell in the results to watch diamonds on this realm.</li>
+<li>When a new seller or restock is reported, click <strong>Find</strong> in the alert to see sellers with stock.</li></ol>
+<p>Use <code>/bm alerts</code> to select an item and stop watching it. To pause all item alerts while keeping your list, turn off <strong>Watched item alerts</strong> in Settings.</p></section>
+<section id="visits"><h2>Get back to a warp</h2>
+<p>Remember the item but forgot the warp name? Open <code>/bm history</code> to repeat a search from this session.</p>
+<p>Already went there? From v0.6.4, <code>/bm visits</code> shows the last 20 detected visits on your current realm. Click an ender pearl to go back. You can clear the list for that realm or pause <strong>Visit history</strong> in Settings.</p>
+<p>To keep a shop handy, open <code>/bm warps</code>, choose the warp and click the nether star. Open <code>/bm favs</code> to see your favorites.</p></section>
 <section id="list"><h2>List a player warp</h2>
 <p>Check <code>/bm warps</code> first. If the warp is missing, replace <code>myshop</code> and <code>Alex</code> with the warp name and owner’s Minecraft username.</p>
 <pre><code>/bm addwarp myshop Alex
@@ -69,6 +107,22 @@ small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-t
 <li>Review buying and selling directions. Click an item to exclude it. New sale items start as in stock, so check stock after saving.</li>
 <li>Publish a new listing or merge items into one you can edit. Merging keeps previously listed items. From v0.4.7 the preview shows only new items or additional trade directions. Prices are omitted.</li></ol>
 <p>For a large shop, move closer to signs you missed and scan again. Automatic previews can be switched off in <code>/bm settings</code>.</p></section>
+<section id="shared"><h2>List a shared shop</h2>
+<p>If two players run different chests at one warp, enter both Minecraft names in the scan form. For example, enter <code>myshop</code> first, then <code>Alex,Steve</code> in the owners field.</p>
+<ol><li>Click <strong>Preview loaded signs</strong> to include matching signs from both players.</li>
+<li>Check the selected trades and remove anything that belongs to a neighboring shop.</li>
+<li>Click <strong>Publish</strong> for a new listing. If no signs match, v0.6.7 and later let you use <strong>Register warp</strong> to list the warp without items.</li></ol>
+<p><strong>Added by</strong> identifies the contributor. <strong>Owned by</strong> lists the warp owners. To let someone edit the listing, <a href="#manage">give them manager access</a>.</p></section>
+<section id="books"><h2>Check books and shulker boxes</h2>
+<ol><li>In the scan preview, open <strong>Books &amp; boxes</strong>. Choose the item type and check whether the shop buys or sells it.</li>
+<li>Use <strong>Next sign</strong> and <strong>Locate sign</strong> to identify the chest. Follow the sparkles and run <code>/bm scan</code> within 60 seconds to return to the preview. From v0.6.8, a nearby shop display can fill in details if the server shares the item data.</li>
+<li>Check the suggested details. If the field is empty, hold a matching item and choose <strong>Read matching item in main hand</strong>, or type a verified label such as <code>Mending 1</code> or <code>Iron Ingots</code>.</li>
+<li>Choose <strong>Add to preview</strong>. Review the listing before you publish or merge.</li></ol>
+<p>If you can’t verify the contents, leave the generic item listed. A shulker’s color alone won’t tell you what’s inside.</p></section>
+<section id="undo"><h2>Undo a listing edit</h2>
+<small>v0.6.1+ · Last change only</small>
+<p>Accidentally merged the wrong items? Run <code>/bm undo myshop</code> with your warp name. Check the realm, warp and type of change before clicking the clock to restore it. Close the menu to cancel.</p>
+<p>Undo covers the latest eligible inventory, co-owner or description and category change. If another edit came in, reopen the listing and check what changed first.</p></section>
 <section id="manage"><h2>Give a manager access</h2>
 <small>v0.3.9+ · Read-only previews from v0.4.5</small>
 <p>The profile that created the listing controls editing. Entering the owner’s name alone doesn’t grant permission.</p>
