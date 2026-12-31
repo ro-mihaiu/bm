@@ -29,10 +29,11 @@ code{font-size:.92em;color:#ffdfa7;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;padding:14px 18px;background:#27192e;border-left:3px solid #ffa4cc;border-radius:4px}
 small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-top:1px solid #48354e;padding-top:20px}
 @media(max-width:760px){main{display:block}aside{max-height:none;position:static;display:flex;gap:10px 16px;flex-wrap:wrap;margin-bottom:26px}aside a{margin:0}aside b{width:100%}}
-</style><link rel="stylesheet" href="/navigation.css"></head><body>
+</style><link rel="stylesheet" href="/navigation.css"><script defer src="/theme.js"></script></head><body>
 <header class="site-header"><nav aria-label="Main">
 <a class="site-name" href="/"><img src="/icon.png" alt="" width="42" height="42"><span><b>Blossom</b>Market</span></a>
 <a href="https://discord.gg/UCUpA4nwkv">Discord ↗</a>
+<a href="/community/">Community</a>
 <a href="/guides/">Guides</a>
 <a href="/credits/">Credits</a>
 <a class="site-download" href="/versions/">Versions</a>
@@ -54,6 +55,10 @@ small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-t
 <a href="#books">Books &amp; boxes</a>
 <a href="#undo">Undo an edit</a>
 <a href="#manage">Manager access</a>
+<a href="#shopping">Shopping lists</a>
+<a href="#beta">Beta tools</a>
+<a href="#routes">Shopping trips &amp; scan review</a>
+<a href="#bedrock">Bedrock companion</a>
 <a href="#help">Troubleshooting</a>
 </aside>
 <div>
@@ -65,6 +70,7 @@ small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-t
 </section>
 <section id="menu"><h2>Make the chest menu yours</h2>
 <small>v0.6.9+ · Menu colors</small>
+<p>From v0.8.9, <code>/bm</code> opens the dashboard and <code>/bm help</code> opens command help. Use <code>/find</code> to browse items or <code>/pw edit myshop menu</code> to open a warp directly.</p>
 <p>Open <code>/bm gui</code> and hover over an item to see what it does. The comparator opens <strong>Settings</strong>. Green dye means on, gray means off.</p>
 <ol><li>Select <strong>Glass color</strong> in Settings.</li>
 <li>Pick one of the 16 stained panes, clear glass or the prismarine crystals for an animated rainbow.</li>
@@ -110,9 +116,10 @@ small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-t
 <section id="scan"><h2>Scan ChestShop signs</h2>
 <small>v0.4.3+ · BlossomCraft sign format</small>
 <ol><li>Visit the warp through the Player Warps menu or <code>/pw myshop</code>. Wait for the shops to load.</li>
-<li>Open the preview or run <code>/bm scan myshop Alex</code>. Check the owner. Only matching signs in loaded chunks within 96 blocks (48 in older builds) count.</li>
+<li>Open the preview or run <code>/bm scan myshop Alex</code>. Check the owner. Only matching signs in loaded chunks within your scan radius (96 blocks by default) count.</li>
 <li>Review buying and selling directions. Click an item to exclude it. New sale items start as in stock, so check stock after saving.</li>
 <li>Publish a new listing or merge items into one you can edit. Merging keeps previously listed items. From v0.4.7 the preview shows only new items or additional trade directions. Prices are omitted.</li></ol>
+<p>In v0.8.9, click scanned items to exclude them. Gray dye marks excluded trades. Hover over the paper to review the owner and counts, then use lime dye to publish or merge. Red dye discards the draft.</p>
 <p>For a large shop, move closer to signs you missed and scan again. Automatic previews can be switched off in <code>/bm settings</code>.</p></section>
 <section id="shared"><h2>List a shared shop</h2>
 <p>If two players run different chests at one warp, enter both Minecraft names in the scan form. For example, enter <code>myshop</code> first, then <code>Alex,Steve</code> in the owners field.</p>
@@ -137,6 +144,38 @@ small{font-size:14px;color:#99dfce}footer{justify-content:space-between;border-t
 <li>The listing creator joins the same realm and replaces <code>&lt;ID&gt;</code> with that public ID.</li></ol>
 <pre><code>/bm grant myshop &lt;ID&gt;</code></pre>
 <p>Use <strong>Recheck access</strong> in the scan preview. To remove access later, the creator runs <code>/bm revoke myshop &lt;ID&gt;</code>.</p></section>
+<section id="shopping"><h2>Find several items at once</h2>
+<small>v0.8 beta</small>
+<p>Open the bundle in the main menu. To add several items in chat, use <code>/bm list add diamond iron_ingot</code>. Run <code>/bm matches</code> to see which shops report the most items in stock.</p>
+<p>Use <code>/bm hand</code> to find the item you’re holding, or <code>/bm compare</code> to check it on all four realms. Stars save individual items under <code>/bm saved</code>.</p></section>
+<section id="beta"><h2>Beta tools · v0.9.0</h2>
+<p>Open Settings and choose <strong>Edit dashboard</strong>. Drag one shortcut onto another to swap them. Right-click a shortcut to cycle its icon. Changes save immediately. Export settings writes <code>config/blossommarket/theme.properties</code>.</p>
+<p>In item results, Shift-click to save a favorite or right-click to toggle a shopping list entry. Enable Shopping HUD to see up to six items while playing. Screenshot mode hides the list and some BlossomMarket details. Check chat and other overlays yourself before sharing a screenshot.</p>
+<pre><code>/find diamond, iron ingot
+/find diamond sell min=64
+/find trim dune
+/find potion swiftness</code></pre>
+<p>Comma searches rank shops by in-stock matches. Quantity filters use the largest reported count on a single sign. Listings without counts won’t match. Potion and trim searches need the detail in the item name.</p>
+<p>Open a warp scan again with the same realm, warp and owner to resume a draft. Green marks show new or changed trades. Red marks show previously seen positions worth checking in this session. Missing signs never remove trades automatically.</p>
+<p>After visiting a seller, choose <strong>Review a shop</strong> in search results to report stock. The updated service counts each profile once per item for 24 hours or until the listing changes.</p>
+<p>Editors can replace <code>myshop</code> with their warp name in these examples. Use <code>clear</code> to reset a field. Event times use UTC.</p>
+<pre><code>/bm detail myshop icon emerald
+/bm detail myshop availability available
+/bm detail myshop event 2027-01-03T17:00:00Z
+/bm detail myshop portfolio https://example.org/work</code></pre>
+</section>
+<section id="routes"><h2>Shopping trips · v0.9.4</h2>
+<p>Open <code>/bm category</code> to browse listed items. Try <code>/find dia</code> for diamonds or <code>/find echest</code> for ender chests. Empty shops are hidden by default. Use <code>/find diamond sell all</code> to include empty sellers, or turn off Hide empty shops in Settings.</p>
+<p>Add items with <code>/bm list add diamond iron_ingot</code>. Open <code>/bm route</code> to plan stops on your realm. Click a stop to visit. Back in the list, open an item and mark it purchased. Reset progress to reuse the list.</p>
+<p>On the website, open Compare realms and enter comma-separated item names. Choose your trade direction and select Plan route. Each realm has its own checklist. A suggested route may have more stops than necessary. An item without a matching shop appears under Unavailable.</p>
+<h2>Scan review</h2>
+<p>Open the map in the scan preview. Each symbol represents one chunk. X means loaded, ? means unloaded and @ marks the starting chunk. Only signs within the scan radius count. If another owner appears, verify their shop belongs to the warp before including them. The extra name applies to your scan. Existing listings still require the appropriate co-owner and editor permissions.</p>
+<p>Renamed items can show their original material when the server exposes the stack. Review the name before publishing. Use <code>/bm recover</code> to recover the last discarded draft on this realm. Recovery needs local draft saving enabled.</p>
+<h2>Editing together</h2>
+<p>If someone edits a listing before you save, review their version before reapplying your change. You can also copy the pending command. Admins can open <code>/bm admin</code> to review reports and warnings. Warnings are suggestions for a manual check.</p></section>
+<section id="bedrock"><h2>Shop from Bedrock</h2>
+<p>Open <a href="/">Player Warps</a> in your browser and choose <strong>Compare realms &amp; share a shopping list</strong>. Enter item names separated by commas and pick whether you want to buy or sell.</p>
+<p>Tap Compare, join the matching realm in Minecraft and copy the shop’s warp command into chat. You can also send the list link to a friend. The browser companion works without Fabric.</p></section>
 <section id="help"><h2>Something went wrong?</h2>
 <p>If commands are missing, check that only one BlossomMarket JAR is installed and restart the game. If results look wrong, check the realm shown in chat.</p>
 <p>From v0.3.9, <code>/bm server</code> shows how your realm was detected. Use <code>/bm debug</code> to copy diagnostics. In the <a href="https://discord.gg/UCUpA4nwkv">Discord support server</a>, include those details, what you tried and what happened. Leave out private files and personal information.</p></section>

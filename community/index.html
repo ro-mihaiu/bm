@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community · BlossomMarket</title><link rel="icon" href="/icon.png">
+<style>
+body{background:#180f20;color:#ffefd6}a{color:#ffa4cc}small,p{color:#d7c6de}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+section{padding:18px;border:1px solid #674467;background:#281a30;border-radius:12px;overflow-wrap:anywhere}
+h2{margin:0 0 10px;font-family:monospace}section div{border-top:1px solid #503553;padding:7px 0}
+input{box-sizing:border-box;width:100%;padding:12px;border-radius:8px;border:1px solid #aa739c;background:#211328;color:inherit;margin-bottom:16px}
+#events{border:1px solid #674467;border-radius:12px;padding:0 18px 12px;margin-bottom:16px}
+#dates div{padding:8px 0;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid #674467}
+#month{display:inline-block;width:auto;padding:6px;margin-left:10px}
+.badge{font-size:.85em;border:1px solid #aa739c;border-radius:12px;padding:2px 6px}
+</style><link rel="stylesheet" href="/navigation.css"><script defer src="/theme.js"></script></head><body>
+<header class="site-header"><nav aria-label="Main">
+<a class="site-name" href="/"><img src="/icon.png" alt="" width="42" height="42"><span><b>Blossom</b>Market</span></a>
+<a href="https://discord.gg/UCUpA4nwkv">Discord ↗</a>
+<a href="/community/">Community</a>
+<a href="/guides/">Guides</a>
+<a href="/credits/">Credits</a>
+<a class="site-download" href="/versions/">Versions</a>
+</nav></header>
+<main class="page-content wide"><h1 id="heading">Community</h1>
+<p id="status" role="status">Checking the four realm directories…</p>
+<input type="search" aria-label="Filter results" placeholder="Filter by item, warp or contributor" hidden>
+<div id="events" hidden><h2>Event calendar</h2>
+<p>Upcoming starts in your local time. Listings refresh every five minutes while this tab is visible.</p>
+<label>Month <input type="month" id="month"></label><div id="dates"></div></div>
+<div id="panels"></div>
+<h2>Roadmap</h2><p>In local testing · Shopping routes, scan coverage and moderation tools</p>
+<p>Before release · Server staff feedback and in-game checks on each supported client</p>
+<a href="/api/">Public API</a> · <a href="/privacy.html">Privacy &amp; terms</a></main><script src="market.js"></script></body></html>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public API · BlossomMarket</title><link rel="icon" href="/icon.png">
+<style>
+body{background:#180f20;color:#ffefd6}a{color:#ffa4cc}small,p{color:#d7c6de}
+#panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+section{padding:18px;border:1px solid #674467;background:#281a30;border-radius:12px;overflow-wrap:anywhere}
+h2{margin:0 0 10px;font-family:monospace}section div{border-top:1px solid #503553;padding:7px 0}
+input{box-sizing:border-box;width:100%;padding:12px;border-radius:8px;border:1px solid #aa739c;background:#211328;color:inherit;margin-bottom:16px}
+#events{border:1px solid #674467;border-radius:12px;padding:0 18px 12px;margin-bottom:16px}
+#dates div{padding:8px 0;display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid #674467}
+#month{display:inline-block;width:auto;padding:6px;margin-left:10px}
+.badge{font-size:.85em;border:1px solid #aa739c;border-radius:12px;padding:2px 6px}
+</style><link rel="stylesheet" href="/navigation.css"><script defer src="/theme.js"></script></head><body>
+<header class="site-header"><nav aria-label="Main">
+<a class="site-name" href="/"><img src="/icon.png" alt="" width="42" height="42"><span><b>Blossom</b>Market</span></a>
+<a href="https://discord.gg/UCUpA4nwkv">Discord ↗</a>
+<a href="/community/">Community</a>
+<a href="/guides/">Guides</a>
+<a href="/credits/">Credits</a>
+<a class="site-download" href="/versions/">Versions</a>
+</nav></header>
+<main class="page-content"><h1>Public API</h1>
+<p>Read one realm at a time. No account or profile key is needed.</p>
+<section><h2>Realm directory</h2>
+<p><code>GET /public/{realm}</code></p>
+<p>Choose cherry, spirit, lotus or tulip. Use lowercase names.</p>
+<a href="https://blossommarket.mihaicpm75.workers.dev/public/spirit">Open the Spirit directory ↗</a>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">curl https://blossommarket.mihaicpm75.workers.dev/public/spirit</pre>
+<p>HTTP 200 returns JSON. An empty directory has an empty warps array. Here’s a shortened example.</p>
+<pre style="overflow:auto">{
+  "warps": [{
+    "name": "example",
+    "owner": "Alex",
+    "items": {
+      "stone": {
+        "sell": true,
+        "stock": true,
+        "buy": false
+      }
+    }
+  }]
+}</pre></section>
+<h2>Reading listings</h2>
+<p>Each item ID maps to an offer. Sell means the shop sells to visitors. Buy means the shop buys from visitors. A full buy chest or an empty sale chest may prevent a trade. Quantity is optional and refers to a reported sign count. No prices are included.</p>
+<p>Created, updated and eventAt use Unix seconds. Zero or missing eventAt means no scheduled start. Owner and addedBy may differ. Contributor badges require contributorVerified. Names without verification may overlap.</p>
+<h2>Sharing and caching</h2>
+<p>Link to a warp with <code>https://bm.ro-mihaiu.xyz/{realm}/{name}</code>. The public endpoints accept GET. Cache responses for at least one minute and back off if a request fails.</p>
+<a href="/community/">Community</a> · <a href="/privacy.html">Privacy &amp; terms</a></main></body></html>

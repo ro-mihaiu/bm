@@ -19,3 +19,20 @@ body{margin:0;padding:0;max-width:none}
  .site-name img{width:32px;height:32px}
  .site-header .site-download{padding:5px 8px;font-size:13px}
 }
+
+.theme-switch{font:inherit;border:1px solid #ad6994;background:transparent;color:#ffa4cc;padding:5px 9px;border-radius:7px;cursor:pointer}
+html.light body{background:#fff8fb;color:#31182e}
+html.light body :is(.site-header,section,article,.card,.panel,.item,.content,.warp,input,select,button,details,.latest,.row){background:#fff0f6;color:#321b33;border-color:#d6adbf}
+html.light body :is(a,a span,.site-name b,h1 span,strong,code){color:#942456}
+html.light body :is(h1,h2,h3,p,small,footer,li,label,summary,.meta,.muted){color:#452641;text-shadow:none}
+html.light body button[aria-pressed=true]{background:#922456;color:white}
+html.light{color-scheme:light;--pink:#9b275e;--muted:#664b65;--ink:#351b32;--line:#c29bb2;--panel:#fff0f6}
+html.light body :is(#compare,#comparison article,.release,.box,.guide,pre,.note,.banner,.filters,.intro,.list,.tools){background:#fff0f6;color:#321b33}
+html.light body :is(#compare summary,#comparison a,#stats,.rating,.item small,.site-name span){color:#72234e}
+html.light body .item .available{color:#176442}
+html.light body .site-header .site-download{background:#ffbedc;color:#461e36}
+html.light body .realms button[aria-pressed=true]{background:#922456;color:white}
+html.light body :is(aside,.entry,.notice,.item,.controls,.filters,.realm,.realm-card){background:#fff0f6;color:#351b32;border-color:#c29bb2}
+html.light body :is(time,span,aside a,.page-content a:not(.action)){color:#75274d}
+html.light body :is(.action,.site-download){color:#31182e}
+html.light body :is(.site-header .site-name span,.item code){color:#351b32}

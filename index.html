@@ -118,12 +118,26 @@ body.single .filters,body.single .realms,body.single .intro,body.single #stats{d
 .inventory-tools input{flex:1 1 200px}.inventory-tools select{flex:1 1 120px}
 .content button{margin-right:12px}.single .content{padding:10px 0}
 @media(max-width:520px){.single .warp{grid-template-columns:1fr auto}.single .warp>div{grid-row:span 2}}
+#compare{background:#27192e;border:1px solid #735379;border-radius:12px;padding:14px 18px;margin:18px 0}
+#compare summary{cursor:pointer;color:#ffa4cc;font-weight:700}
+#compare .controls{display:flex;flex-wrap:wrap;gap:8px}
+#basket{flex:1 1 240px;min-width:0;font-size:16px}
+#comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;overflow-wrap:anywhere}
+#comparison article{margin-top:12px;background:#1a1021;border-radius:8px;padding:14px;max-height:420px;overflow:auto}
+#comparison a,#comparison small{display:block;margin:6px 0}
+#comparison button{min-height:44px;max-width:100%;margin-bottom:14px}
+#comparison label{display:block;cursor:pointer;overflow-wrap:anywhere;padding:4px 0}
+#comparison input[type=checkbox]{width:auto;margin:0 6px 0 0;accent-color:#bb3575}
+#comparison label:has(:checked){text-decoration:line-through;opacity:.72}
+#comparison a{color:#ffa4cc}
+body.single #compare{display:none}
 </style>
-<link rel="stylesheet" href="/navigation.css"></head>
+<link rel="stylesheet" href="/navigation.css"><script defer src="/theme.js"></script></head>
 <body>
 <header class="site-header"><nav aria-label="Main">
 <a class="site-name" href="/"><img src="/icon.png" alt="" width="42" height="42"><span><b>Blossom</b>Market</span></a>
 <a href="https://discord.gg/UCUpA4nwkv">Discord ↗</a>
+<a href="/community/">Community</a>
 <a href="/guides/">Guides</a>
 <a href="/credits/">Credits</a>
 <a class="site-download" href="/versions/">Versions</a>
@@ -136,6 +150,12 @@ body.single .filters,body.single .realms,body.single .intro,body.single #stats{d
 <img src="support.webp" alt="" width="256" height="256" style="height:auto">
 </section>
 <p style="margin:0 0 22px;padding:10px 16px;border-left:3px solid var(--pink);background:var(--panel)">Own a playerwarp and don’t want it listed here? Please DM <a style="color:var(--pink);text-decoration:underline" href="https://discord.ro-mihaiu.xyz" rel="noreferrer">Mihaiu_</a> as soon as possible. Include the warp name and server.</p>
+<details id="compare"><summary>Compare realms &amp; share a shopping list</summary>
+<p>Enter exact item names separated by commas. Leave blank for live realm stats. On Bedrock, copy a warp command and paste it into chat on the matching realm.</p>
+<div class="controls"><input id="basket" maxlength="500" aria-label="Shopping list" placeholder="diamond, iron ingot, spawner key">
+<select id="basketSide" aria-label="Trade"><option value="sell">I want to buy</option><option value="buy">I want to sell</option></select>
+<button id="runCompare">Plan route</button><button id="shareBasket">Copy list link</button></div>
+<div id="comparison" aria-live="polite"></div></details>
 <div class="realms" role="group" aria-label="Choose a server">
 <button style="--tone:#ffa4cc" aria-pressed="true">Cherry</button>
 <button style="--tone:#8ed8ff" aria-pressed="false">Spirit</button>
@@ -144,7 +164,7 @@ body.single .filters,body.single .realms,body.single .intro,body.single #stats{d
 </div>
 <div class="filters">
 <input id="search" type="search" aria-label="Search items, warps, owners or UUIDs" placeholder="Search items, warps, descriptions or owners">
-<select id="category" aria-label="Warp category"><option value="">All categories</option><option value="shop">Shops</option><option value="town">Towns</option><option value="map_art">Map art</option><option value="rental">Rentals</option><option value="farm">Farms</option><option value="event">Events</option><option value="maze">Mazes</option><option value="build">Builds</option><option value="other">Other</option></select>
+<select id="category" aria-label="Warp category"><option value="">All categories</option><option value="shop">Shops</option><option value="town">Towns</option><option value="map_art">Map art</option><option value="service">Services</option><option value="rental">Rentals</option><option value="farm">Farms</option><option value="event">Events</option><option value="maze">Mazes</option><option value="build">Builds</option><option value="other">Other</option></select>
 <select id="order" aria-label="Sort warps"><option value="name">Name A–Z</option><option value="created">Recently added</option><option value="updated">Last updated</option><option value="score">Top rated</option></select>
 <select id="action" aria-label="Trade direction"><option value="">All trades</option><option value="buy">Shop buys</option><option value="sell">Shop sells</option></select>
 <select id="stock" aria-label="Stock"><option value="">All stock</option><option value="in">In stock</option><option value="out">Out of stock</option></select>
@@ -162,8 +182,13 @@ const realms=[...document.querySelectorAll('.realms button')];
 let chosen=realms[0], catalog=null, active;
 const params=new URLSearchParams(location.search);
 const route=/^(cherry|spirit|tulip|lotus)\/([-a-z0-9_.]{1,48})$/.exec(params.get('warp')||'');
+const contributor=params.get("contributor");
 const selected=route?.[1]||params.get('realm');
 chosen=realms.find(b=>b.textContent.toLowerCase()===selected)||chosen;
+if(contributor){
+ $('return').hidden=false;
+ $('return').href='/?realm='+chosen.textContent.toLowerCase();
+}
 if(route){
  document.body.classList.add('single');
  $('return').hidden=false;
@@ -302,6 +327,10 @@ function row(w,items){
   return card;
  }
  const body=node('div',null,'content');
+ if(w.addedBy){const a=node('a','Contributor · '+w.addedBy);a.href='/community/?player='+encodeURIComponent(w.addedBy);body.append(a)}
+ if(w.availability)body.append(node('p','Status · '+w.availability));
+ if(w.eventAt)body.append(node('p','Event · '+new Date(w.eventAt*1000).toLocaleString()));
+ if(w.portfolio?.startsWith('https://')){const a=node('a','External portfolio ↗');a.href=w.portfolio;a.rel='noreferrer';body.append(node('br'),a)}
  if(w.description)body.append(node('p',w.description));
  if(w.created)body.append(node('small','Added '+new Date(w.created*1000).toLocaleDateString()),node('br'));
  {
@@ -339,7 +368,7 @@ function row(w,items){
   for(const [id,o] of items){
    if(!normalize(id).includes(q))continue;
    if(side.value==='stock'?!(o.sell&&o.stock):side.value&&!o[side.value])continue;
-   const line=node('div',null,'item'),info=node('div');
+   const line=node('a',null,'item'),info=node('div');line.href='/community/?item='+encodeURIComponent(id);
    const label=o.buy&&o.sell?'Buys & sells':o.buy?'Buys':'Sells';
    info.append(node('code',normalize(id.replace(/^blossom:/,''))),node('small',label+(o.buy&&o.full?' · Buy chest full':'')+(o.sell?(o.stock?' · In stock':' · Out of stock'):''),o.sell?(o.stock?'available':'out'):''));
    line.append(itemIcon(id),info);rows.push(line);
@@ -366,6 +395,7 @@ function render(){
    if(w.name===route[2])results.push(row(w,Object.entries(w.items)));
    continue;
   }
+  if(contributor&&(!w.contributorVerified||w.addedBy!==contributor))continue;
   if($('category').value&&$('category').value!==(w.category||'other'))continue;
   const direct=(w.ownerUuid && w.ownerUuid===search.value.trim().toLowerCase().replaceAll("-","")) || [w.name,w.owner,w.coOwners||"",w.addedBy||"",w.description||"",w.category||""].some(value=>normalize(value).includes(q));
   const items=Object.entries(w.items).filter(([id,o])=>
@@ -374,6 +404,7 @@ function render(){
   if(items.length||(direct&&!action.value&&!stock.value))results.push(row(w,items));
  }
  $('heading').textContent=chosen.textContent+' · '+results.length+(results.length===1?' warp':' warps');
+ if(contributor)$('heading').textContent=contributor+' · '+chosen.textContent+' · '+results.length+' verified contributions';
  if(route)$('heading').textContent=chosen.textContent+' / '+route[2];
  if(results.length)list.replaceChildren(...results);
  else if(route)notice('This warp is no longer listed or the link is incorrect.');
@@ -421,5 +452,6 @@ stock.onchange=render;
 $('category').onchange=$('order').onchange=render;
 load(chosen);
 </script>
+<script src="/compare.js"></script>
 </body>
 </html>
